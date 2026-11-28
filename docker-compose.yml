@@ -1,0 +1,47 @@
+# AMACCAO FLOW chạy bằng Docker (dự phòng / máy chủ Linux)
+#   1. cp .env.example .env  rồi sửa DB_PASSWORD, JWT_SECRET
+#   2. docker compose up -d --build
+#   3. Mở http://<IP-máy-chủ>:4000   (đổi cổng bằng APP_PORT trong .env)
+# Nạp dữ liệu từ máy Windows cũ: xem docs/TRIEN-KHAI-DOCKER.md
+name: amaccao-flow
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: workreport
+      POSTGRES_USER: workreport
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Hay dat DB_PASSWORD trong file .env}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workreport -d workreport"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: amaccao-flow:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://workreport:${DB_PASSWORD}@db:5432/workreport
+      JWT_SECRET: ${JWT_SECRET:?Hay dat JWT_SECRET trong file .env}
+      JWT_EXPIRES_IN: 12h
+      APP_URL: ${APP_URL:-}
+      GMAIL_USER: ${GMAIL_USER:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      TRUST_PROXY: ${TRUST_PROXY:-loopback, uniquelocal}
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "${APP_PORT:-4000}:4000"
+
+volumes:
+  pgdata:
+  uploads:

@@ -1,0 +1,49 @@
+{
+  "name": "amaccao-flow-backend",
+  "version": "1.0.0",
+  "description": "API AMACCAO FLOW - Express + PostgreSQL",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "import-companies": "node scripts/import-companies.js",
+    "reset-password": "node scripts/reset-password.js",
+    "lint": "eslint .",
+    "test:setup": "node scripts/test-setup.js",
+    "test": "node --import ./tests/_env.js --test --test-concurrency=1 tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.1",
+    "fast-xml-parser": "^5.12.1",
+    "helmet": "^8.0.0",
+    "imapflow": "^2.12.1",
+    "jsonwebtoken": "^9.0.2",
+    "mailparser": "^3.14.5",
+    "nodemailer": "^10.6.0",
+    "pdf-parse": "^1.1.1",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4",
+    "tesseract.js": "^5.1.1",
+    "xlsx": "npm:@e965/xlsx@0.20.3",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0"
+  }
+}

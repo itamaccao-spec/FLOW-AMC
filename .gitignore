@@ -1,0 +1,26 @@
+# ---- Thư viện, bản build ----
+node_modules/
+frontend/dist/
+backend/public/
+
+# ---- Bí mật & dữ liệu chạy thật (KHÔNG đưa lên git) ----
+.env
+.env.*
+!.env.example
+backend/uploads/
+logs/
+*.log
+*.dump
+*.bak-*
+.chay-nen
+backend/.da-cai-dat
+
+# ---- File tạm ----
+*.zip
+*.tgz
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

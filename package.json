@@ -1,0 +1,15 @@
+{
+  "name": "amaccao-flow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AMACCAO FLOW - hệ thống điều hành nội bộ Tập đoàn AMACCAO (báo cáo, công việc, nhân sự, công nợ, tài chính)",
+  "scripts": {
+    "setup": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix backend run lint",
+    "test": "npm --prefix backend test",
+    "migrate": "npm --prefix backend run migrate"
+  }
+}

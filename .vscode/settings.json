@@ -1,0 +1,7 @@
+{
+  "files.eol": "\n",
+  "[bat]": { "files.eol": "\r\n" },
+  "[powershell]": { "files.eol": "\r\n" },
+  "eslint.workingDirectories": ["backend"],
+  "search.exclude": { "**/node_modules": true, "backend/public": true, "frontend/dist": true }
+}
